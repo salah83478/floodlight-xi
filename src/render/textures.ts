@@ -245,7 +245,7 @@ export function adBoardTexture(): THREE.CanvasTexture {
     ctx.textBaseline = 'middle';
     if (s.accentText) {
       // Two-tone wordmark: the text, then the accent part in the accent colour, with an accent rule below.
-      ctx.font = '800 36px "Inter Variable", Inter, "Segoe UI", Helvetica, Arial, sans-serif';
+      ctx.font = '800 36px system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
       const accent = s.accent ?? '#60a5fa';
       const wName = ctx.measureText(s.text).width,
         wAcc = ctx.measureText(s.accentText).width;
@@ -348,7 +348,7 @@ export function streakTexture(): THREE.CanvasTexture {
  * Crowd sprite atlas: 8 cells (4 body/skin variants × 2 poses: arms down / arms up).
  * Returns a colour texture (shirt drawn white so it can be tinted per fan) and a shirt mask.
  */
-export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTexture } {
+export function crowdAtlas(): { color: THREE.Texture; mask: THREE.Texture } {
   const CW = 64,
     CH = 128,
     N = 8;
@@ -369,13 +369,19 @@ export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTe
       c.fillStyle = legs[v];
       c.fillRect(cx - w / 2 + 3, 98, w - 6, 30);
       // Torso (shirt): white with soft shading so the tint keeps some form.
+      // A darker base with a deeper side-to-side gradient: the old near-white torso multiplied by the
+      // per-instance shirt tint blew out to bright specks, which is why the stands read as confetti.
       const g = c.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
-      g.addColorStop(0, '#c9c9c9');
-      g.addColorStop(0.45, '#ffffff');
-      g.addColorStop(1, '#bdbdbd');
+      g.addColorStop(0, '#8f8f8f');
+      g.addColorStop(0.45, '#e2e2e2');
+      g.addColorStop(1, '#7d7d7d');
       c.fillStyle = g;
       roundRect(c, cx - w / 2, shoulderY, w, 52, 9);
       c.fill();
+      // A dark edge around the torso separates one spectator from the one behind them.
+      c.strokeStyle = 'rgba(0,0,0,0.45)';
+      c.lineWidth = 2;
+      c.stroke();
       m.fillStyle = '#fff';
       roundRect(m, cx - w / 2, shoulderY, w, 52, 9);
       m.fill();
@@ -384,7 +390,7 @@ export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTe
       for (const sx of [-1, 1]) {
         const ax = cx + sx * (w / 2 - 2);
         if (pose === 0) {
-          c.fillStyle = '#e5e5e5';
+          c.fillStyle = '#c4c4c4';
           roundRect(c, ax - armW / 2, shoulderY + 4, armW, 34, 4);
           c.fill();
           m.fillStyle = '#fff';
@@ -398,7 +404,7 @@ export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTe
           c.save();
           c.translate(ax, shoulderY + 6);
           c.rotate(sx * -2.6);
-          c.fillStyle = '#e5e5e5';
+          c.fillStyle = '#c4c4c4';
           roundRect(c, -armW / 2, 0, armW, 26, 4);
           c.fill();
           c.fillStyle = skins[v];
@@ -418,8 +424,11 @@ export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTe
       c.fillStyle = skins[v];
       c.fillRect(cx - 5, shoulderY - 8, 10, 10);
       c.beginPath();
-      c.ellipse(cx, shoulderY - 20, 12, 14, 0, 0, Math.PI * 2);
+      c.ellipse(cx, shoulderY - 20, 10.5, 12.5, 0, 0, Math.PI * 2);
       c.fill();
+      c.strokeStyle = 'rgba(0,0,0,0.4)';
+      c.lineWidth = 1.6;
+      c.stroke();
       // Shading on the face and hair cap.
       c.fillStyle = 'rgba(0,0,0,0.12)';
       c.beginPath();
@@ -427,9 +436,9 @@ export function crowdAtlas(): { color: THREE.CanvasTexture; mask: THREE.CanvasTe
       c.fill();
       c.fillStyle = hairs[v];
       c.beginPath();
-      c.ellipse(cx, shoulderY - 27, 12.5, 8, 0, Math.PI, Math.PI * 2);
+      c.ellipse(cx, shoulderY - 26, 11, 7.5, 0, Math.PI, Math.PI * 2);
       c.fill();
-      c.fillRect(cx - 12.5, shoulderY - 28, 25, 4);
+      c.fillRect(cx - 11, shoulderY - 27, 22, 4);
     }
   }
   const color = toTexture(cc);

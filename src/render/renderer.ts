@@ -103,7 +103,10 @@ export class Renderer {
     if (!gl) throw new Error('WebGL2 is not available in this browser.');
     this.renderer = new THREE.WebGLRenderer({ canvas, context: gl, antialias: false, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    // Khronos PBR Neutral, not ACESFilmic. Rendered side by side at the phone viewport (844x390),
+    // ACES desaturated the pitch and the kit colours towards grey, and AgX was duller still; Neutral
+    // keeps the Brazil yellow and the France blue separated and the grass saturated. Exposure 1.0.
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.0;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     canvas.className = 'game-canvas';

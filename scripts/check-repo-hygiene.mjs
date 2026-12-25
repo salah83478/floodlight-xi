@@ -39,7 +39,7 @@ const GENERATED = [/^dist\//, /^screenshots\//, /^test-results\//, /^coverage\//
 // that host it (see docs/development/hosting.md). Private working files and release output stay local.
 const HOSTING = [/(^|\/)netlify\.toml$/, /(^|\/)\.netlify\//, /(^|\/)vercel\.json$/, /(^|\/)\.vercel\//, /(^|\/)_redirects$/];
 const PRIVATE = [/^\.local\//, /^release\//];
-const BINARY = /\.(png|jpe?g|webp|glb|mp3|woff2?|ico|gif|mp4|webm)$/i;
+const BINARY = /\.(png|jpe?g|webp|glb|mp3|woff2?|ico|gif|mp4|webm|hdr|exr)$/i;
 const MAX_BYTES = 3 * 1024 * 1024;
 
 // Patterns are assembled from pieces so this file doesn't match itself.

@@ -208,7 +208,7 @@ export function createKitMaterial(
             vec3 c = shirtColour(p);
             // Name and number on the back (u runs to the player's right as seen from behind).
             if (p.z < -0.02 && abs(p.x) < 0.19) {
-              vec4 t = sampleCell(uCell, vec2(0.5 - p.x / 0.34, (p.y - 1.05) / 0.36));
+              vec4 t = sampleCell(uCell, vec2(0.5 - p.x / 0.31, (p.y - 1.05) / 0.36));
               c = mix(c, t.rgb, t.a);
             }
             // Small number on the right chest and the club crest on the left.
@@ -221,7 +221,7 @@ export function createKitMaterial(
             diffuseColor.rgb = c;
           } else if (kitR == 2.0) {
             vec3 c = uShorts;
-            if (abs(abs(p.x) - 0.215) < 0.012) c = uTrim;
+            if (abs(abs(p.x) - 0.215) < 0.017) c = uTrim;
             diffuseColor.rgb = c;
           } else if (kitR == 3.0) {
             vec3 c = uSocks;
@@ -290,10 +290,13 @@ export function createKitAtlas(
     ctx.font = `800 ${Math.min(40, Math.floor(420 / Math.max(6, names[i].length)))}px "Segoe UI", Helvetica, Arial, sans-serif`;
     ctx.strokeText(names[i], x + C / 2, y + 34);
     ctx.fillText(names[i], x + C / 2, y + 34);
-    ctx.font = '900 168px "Segoe UI", Helvetica, Arial, sans-serif';
-    ctx.lineWidth = 10;
-    ctx.strokeText(String(numbers[i]), x + C / 2, y + 150);
-    ctx.fillText(String(numbers[i]), x + C / 2, y + 150);
+    // Bigger and heavier than it was: at the phone camera distance a 168 px glyph with a 10 px
+    // outline collapsed into a smudge, so the number now fills more of the cell and carries a
+    // 14 px outline to hold its edge against a busy shirt.
+    ctx.font = '900 190px "Segoe UI", Helvetica, Arial, sans-serif';
+    ctx.lineWidth = 14;
+    ctx.strokeText(String(numbers[i]), x + C / 2, y + 154);
+    ctx.fillText(String(numbers[i]), x + C / 2, y + 154);
   }
   // Crest: shield with initials.
   const cx = 3 * C + C / 2,

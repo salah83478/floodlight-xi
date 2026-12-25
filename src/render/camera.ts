@@ -132,6 +132,8 @@ export class CameraRig {
   private snap = true;
   private fovBase = 38;
   private fovKick = 0;
+  /** Viewport height in CSS px: the frame is tightened for short screens (see {@link tight}). */
+  private viewH = typeof window === 'undefined' ? 720 : window.innerHeight;
   private shake = 0;
   private tmp = new THREE.Vector3();
   private layout: StadiumLayout;
@@ -193,13 +195,28 @@ export class CameraRig {
     const L2 = p.length / 2;
     const l = this.layout;
     const scale = clamp(p.length / 66, 0.75, 1.6);
-    const dist = Math.min((p.width / 2 + 17) * scale * 0.95, l.sideBack - 2);
-    const h = Math.min(15 * scale, l.roofY - 1.5);
+    const dist = Math.min((p.width / 2 + 17) * scale * 0.95 * (1 - 0.09 * this.tight), l.sideBack - 2);
+    const h = Math.min(15 * scale * (1 - 0.15 * this.tight), l.roofY - 1.5);
     out.set(clamp(this.target.x, -L2 * 0.78, L2 * 0.78), h, dist + this.target.z * 0.2);
     return out;
   }
 
-  setAspect(a: number): void {
+  /**
+   * How much to tighten the broadcast frame for the screen the game is actually played on: 0 on a
+   * tall window (laptop, tablet), 1 on a phone held sideways. At 390 px tall the standard framing
+   * leaves the player on the ball and the ball itself as specks, which is the whole complaint about
+   * phone framing; the pitch is the same, so the answer is a closer camera, not a smaller pitch.
+   */
+  private get tight(): number {
+    // Read the live viewport rather than trusting a value cached at construction: the camera is built
+    // before the first layout, so a cached height is the browser's default window, not the game's.
+    const h = (typeof window !== 'undefined' && window.innerHeight) || this.viewH;
+    return clamp((760 - h) / (760 - 390), 0, 1);
+  }
+
+  /** Updates the projection. `viewHeight` (CSS px) also drives the short-screen framing. */
+  setAspect(a: number, viewHeight?: number): void {
+    if (viewHeight !== undefined && viewHeight > 0) this.viewH = viewHeight;
     this.camera.aspect = a;
     this.camera.updateProjectionMatrix();
   }
@@ -447,6 +464,9 @@ export class CameraRig {
           const want = clamp(base - 6 + spread * 0.3 + Math.max(0, speed - 10) * 0.35, base - 6, base + 3);
           this.zoomFov += (want - this.zoomFov) * damp(this.snap ? 1e3 : 0.9, dt);
           fov = this.tune.autoZoom ? this.zoomFov : base;
+          // Short screens get a tighter lens on top of the closer camera. Floored at 26 degrees:
+          // any narrower and a long pass or a clearance leaves the frame entirely.
+          fov = Math.max(26, fov * (1 - 0.2 * this.tight));
           break;
         }
         case 'dynamic': {

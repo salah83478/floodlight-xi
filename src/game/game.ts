@@ -20,6 +20,7 @@ import { chargeToPower, consumeEdges } from '../sim/human';
 import { pickPassTarget } from '../sim/ai/evaluate';
 import { DecisionInfo, TeamBrain } from '../sim/ai/teamBrain';
 import { Renderer, QUALITY } from '../render/renderer';
+import { preloadStadiumHdri, stadiumEnvironment } from '../render/hdri';
 import { MatchView } from '../render/matchView';
 import { CharacterAssets, loadCharacterAssets } from '../render/characters/assets';
 import { loadSurfaceTextures, SurfaceTextures } from '../render/environment';
@@ -146,6 +147,11 @@ export class Game implements UIHost {
       this.ui.setLoading(0.1, 'Initialising graphics…');
       await nextFrame();
       this.renderer = new Renderer(this.container);
+      // Photographic stadium lighting: one prefiltered HDRI, shared by every view (src/render/hdri.ts).
+      // Awaiting it here keeps the first frame from flashing the procedural environment and then
+      // switching; it is a single 1.5 MB local file plus one PMREM pass.
+      this.ui.setLoading(0.14, 'Loading stadium lighting…');
+      await preloadStadiumHdri(this.renderer.renderer, `${import.meta.env?.BASE_URL ?? './'}assets/hdri/orlando_stadium_1k.hdr`);
       // First launch: pick quality / frame-rate defaults for this device (players can change them).
       if (this.firstLaunch && !this.settings.deviceProfileApplied) {
         const cls = classifyDevice(this.gpuName());
@@ -288,7 +294,7 @@ export class Game implements UIHost {
   private onResize(): void {
     this.adaptive?.interrupt();
     this.renderer.resize();
-    this.cam.setAspect(this.aspect());
+    this.cam.setAspect(this.aspect(), this.container.clientHeight);
   }
 
   // ---------------------------------------------------------------------------
@@ -369,8 +375,11 @@ export class Game implements UIHost {
     const scene = this.renderer.scene;
     const tod = this.settings.timeOfDay;
     const env = this.view?.env ?? null;
-    scene.environment = env?.envMap ?? null;
-    scene.environmentIntensity = env?.envIntensity ?? 1;
+    const hdri = stadiumEnvironment();
+    scene.environment = hdri ?? env?.envMap ?? null;
+    // The captured sky carries far more energy than the procedural dome it replaces, so it is dialled
+    // back: at full strength the pitch and the kits wash out under the stands' reflected light.
+    scene.environmentIntensity = hdri ? 0.45 : (env?.envIntensity ?? 1);
     // Exponential haze: a touch of atmosphere at day, floodlit mist at night.
     const fogCol = tod === 'day' ? 0xb9cde6 : tod === 'dusk' ? 0x5a4a5e : 0x0d1424;
     scene.fog = new THREE.FogExp2(fogCol, tod === 'day' ? 0.0016 : tod === 'dusk' ? 0.0024 : 0.0026);

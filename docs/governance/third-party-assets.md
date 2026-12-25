@@ -23,6 +23,12 @@ Our own work on top of the CC0 base:
 
 Build: `node scripts/build-assets.mjs`, which uses @gltf-transform, meshoptimizer and sharp.
 
+## Lighting
+
+| Shipped file | Source | Author | Licence | Notes |
+|---|---|---|---|---|
+| `public/assets/hdri/orlando_stadium_1k.hdr` (1.5 MB) | **Orlando Stadium**, https://polyhaven.com/a/orlando_stadium (files API: https://api.polyhaven.com/files/orlando_stadium) | Poly Haven | CC0 1.0 (https://polyhaven.com/license) | Downloaded at 1k and shipped unmodified; md5 `a24abd8ff273324feb69dbb746d166d4`. Prefiltered once at start-up into a PMREM environment and shared by every view (`src/render/hdri.ts`), replacing the procedural dome for image-based lighting. 1k is deliberate: the environment is sampled through a heavily blurred mip chain, so a 2k or 4k source is close to invisible here while costing several megabytes on a phone's first load. The stands in this capture are empty, so it fixes light and background, not the crowd. |
+
 ## Pitch surface
 
 | Shipped file | Source | Author | Licence | Notes |

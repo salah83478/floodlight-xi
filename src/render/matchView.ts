@@ -363,7 +363,7 @@ export class MatchView {
     blobGeo.rotateX(-Math.PI / 2);
     this.blobs = new THREE.InstancedMesh(
       blobGeo,
-      new THREE.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false, opacity: preset.shadows ? 0.55 : 0.9 }),
+      new THREE.MeshBasicMaterial({ map: blobTexture(), transparent: true, depthWrite: false, opacity: preset.shadows ? 0.62 : 1.0 }),
       match.world.players.length + 1,
     );
     this.blobs.frustumCulled = false;

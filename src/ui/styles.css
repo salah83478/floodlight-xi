@@ -9,25 +9,33 @@
  */
 
 :root {
-  /* Game theme — derived from chrisguindon.com (Tailwind slate + blue accent, Inter). */
-  --bg: #05091a; /* page background (site: bg-[#05091a]) */
-  --surface: #0f172a; /* slate-900 */
-  --surface-2: #1e293b; /* slate-800 */
-  --panel: rgba(15, 23, 42, 0.86);
-  --panel-solid: #0f172a;
-  --line: rgba(148, 163, 184, 0.18); /* subtle slate border */
-  --line-strong: #334155; /* slate-700 */
-  --text: #f1f5f9; /* slate-100 */
-  --muted: #94a3b8; /* slate-400 */
-  --dim: #64748b; /* slate-500 */
-  --accent: #60a5fa; /* blue-400: links / highlights on dark */
-  --accent-strong: #2563eb; /* site accent (blue-600): primary buttons */
-  --accent-2: #60a5fa;
-  --highlight: #facc15; /* match excitement only: goal banner, power */
-  --danger: #f87171;
-  --radius: 14px;
-  --font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --display: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /*
+   * Game theme: a night stadium. Ink-teal backgrounds, a floodlight amber accent for anything the
+   * player should act on, and pitch green kept for the pitch itself. The game's own identity, defined
+   * here and nowhere else.
+   *
+   * Type is the device's own UI font rather than a bundled web font: on a phone that is the system face
+   * (Roboto on Android, SF on iOS), it renders crisply at small sizes, and it takes ~600 kB of woff2 out
+   * of the build - the largest download a phone made before first paint.
+   */
+  --bg: #060a0b; /* page background */
+  --surface: #0b1416; /* raised panels */
+  --surface-2: #13232a; /* inputs, secondary panels */
+  --panel: rgba(11, 20, 22, 0.88);
+  --panel-solid: #0b1416;
+  --line: rgba(150, 180, 178, 0.16); /* subtle edge */
+  --line-strong: #21403f;
+  --text: #eef6f4;
+  --muted: #8fb0ac;
+  --dim: #61807c;
+  --accent: #ffc857; /* floodlight amber: links / highlights on dark */
+  --accent-strong: #f0a92b; /* primary buttons */
+  --accent-2: #ffc857;
+  --highlight: #ff8a3d; /* match excitement only: goal banner, power */
+  --danger: #ff6b6b;
+  --radius: 10px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 * {
@@ -88,8 +96,10 @@ body {
   animation: fadeIn 0.35s ease both;
 }
 .screen.dim {
-  background: radial-gradient(ellipse at center, rgba(5, 9, 26, 0.45), rgba(5, 9, 26, 0.88));
-  backdrop-filter: blur(3px);
+  /* Dense enough that menu text stays readable over a sunlit pitch: the attract camera behind the
+     menu can show bright turf, and 0.45 in the middle was not enough contrast for small labels. */
+  background: radial-gradient(ellipse at center, rgba(6, 10, 11, 0.78), rgba(6, 10, 11, 0.95));
+  backdrop-filter: blur(4px);
 }
 @keyframes fadeIn {
   from {
@@ -151,15 +161,16 @@ button.btn,
 }
 .btn:hover,
 .btn:focus-visible {
-  background: rgba(96, 165, 250, 0.12);
-  border-color: rgba(96, 165, 250, 0.55);
+  background: rgba(255, 200, 87, 0.12);
+  border-color: rgba(255, 200, 87, 0.55);
   transform: translateX(4px);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.15);
 }
 .btn.primary {
-  background: linear-gradient(100deg, #2563eb, #3b82f6);
-  color: #fff;
+  background: linear-gradient(100deg, #f0a92b, #ffc857);
+  /* Dark ink on amber: white on this accent is about 2:1. */
+  color: #08110f;
   border: none;
   font-weight: 800;
   text-transform: uppercase;
@@ -169,7 +180,7 @@ button.btn,
 .btn.primary:hover,
 .btn.primary:focus-visible {
   filter: brightness(1.08);
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 30px rgba(240, 169, 43, 0.35);
 }
 .btn small {
   display: block;
@@ -198,7 +209,7 @@ button.btn,
 
 /* ---------- Loading ---------- */
 .loading {
-  background: radial-gradient(ellipse at 50% 30%, #12203d, #05070d 70%);
+  background: radial-gradient(ellipse at 50% 30%, #101d20, #05070d 70%);
 }
 .loading .logo {
   margin-bottom: 30px;
@@ -213,7 +224,7 @@ button.btn,
 .progress > div {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #3b82f6, #facc15);
+  background: linear-gradient(90deg, #ffc857, #ff8a3d);
   transition: width 0.2s ease;
 }
 .loading .status {
@@ -252,7 +263,7 @@ button.btn,
   display: flex;
   flex-direction: column;
   font-size: clamp(30px, 5.4vw, 70px);
-  background: linear-gradient(180deg, #ffffff 30%, #c7d2fe);
+  background: linear-gradient(180deg, #ffffff 30%, #ffd98a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -261,7 +272,7 @@ button.btn,
   display: inline-block;
   font-size: clamp(66px, 11.6vw, 152px);
   line-height: 0.8;
-  background: linear-gradient(100deg, #2563eb, #60a5fa 70%, #93c5fd);
+  background: linear-gradient(100deg, #f0a92b, #ffc857 70%, #ffd98a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -283,7 +294,7 @@ button.btn,
   height: 3px;
   width: 60%;
   margin: 16px auto 0;
-  background: linear-gradient(90deg, transparent, #60a5fa, transparent);
+  background: linear-gradient(90deg, transparent, #ffc857, transparent);
   animation: beam 3s ease-in-out infinite;
 }
 @keyframes beam {
@@ -304,7 +315,9 @@ button.btn,
   justify-content: safe center;
   align-items: flex-start;
   padding-left: 7vw;
-  background: linear-gradient(90deg, rgba(5, 9, 26, 0.88) 0%, rgba(5, 9, 26, 0.55) 40%, rgba(5, 9, 26, 0) 75%);
+  /* Darker for longer than the old fade: the attract camera can sit on sunlit turf, and menu labels
+     sitting at 40-75% of the width were landing on bright green. The stadium still shows at the edge. */
+  background: linear-gradient(90deg, rgba(6, 10, 11, 0.94) 0%, rgba(6, 10, 11, 0.8) 46%, rgba(6, 10, 11, 0) 86%);
 }
 .menu .logo {
   text-align: left;
@@ -439,7 +452,7 @@ button.btn,
   text-align: center;
 }
 .seg .btn.on {
-  background: rgba(96, 165, 250, 0.18);
+  background: rgba(255, 200, 87, 0.18);
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -470,7 +483,7 @@ button.btn,
   text-align: center;
 }
 .tabs .btn.on {
-  background: rgba(96, 165, 250, 0.15);
+  background: rgba(255, 200, 87, 0.15);
   border-color: var(--accent);
 }
 .setting {
@@ -495,7 +508,7 @@ button.btn,
 }
 input[type='range'] {
   width: 200px;
-  accent-color: #60a5fa;
+  accent-color: #ffc857;
 }
 .switch {
   position: relative;
@@ -527,7 +540,7 @@ input[type='range'] {
 }
 /* Keyboard focus on toggle switches (they're focusable with Tab; the ring shows where you are). */
 .switch:focus-visible {
-  outline: 2px solid var(--accent, #60a5fa);
+  outline: 2px solid var(--accent, #ffc857);
   outline-offset: 3px;
 }
 /* Visually hidden, but read by screen readers. */
@@ -554,18 +567,18 @@ kbd,
   min-width: 28px;
   padding: 4px 8px;
   border-radius: 6px;
-  background: #1e293b;
-  border: 1px solid #334155;
+  background: #13232a;
+  border: 1px solid #21403f;
   border-bottom-width: 3px;
   font-family: var(--font);
   font-size: 12px;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #d7e6e3;
   text-align: center;
 }
 .kbd.capture {
-  background: #854d0e;
-  border-color: #facc15;
+  background: #7a3a12;
+  border-color: #ff8a3d;
   animation: pulse 0.8s infinite;
 }
 @keyframes pulse {
@@ -602,7 +615,7 @@ kbd,
 .qs-card svg {
   width: 48px;
   height: 48px;
-  color: #60a5fa;
+  color: #ffc857;
   display: block;
 }
 .qs-card h3 {
@@ -621,7 +634,7 @@ kbd,
   right: 14px;
   font-weight: 800;
   font-size: 22px;
-  color: rgba(148, 163, 184, 0.5);
+  color: rgba(150, 180, 178, 0.5);
 }
 .qs-goal {
   margin: 16px 0 6px;
@@ -692,7 +705,7 @@ kbd,
   align-items: center;
   padding: 0 12px;
   height: 40px;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(11, 20, 22, 0.86);
 }
 .scoreboard .team {
   gap: 8px;
@@ -706,8 +719,8 @@ kbd,
 }
 .scoreboard .score {
   font-size: 22px;
-  background: linear-gradient(180deg, #f8fafc, #cbd5e1);
-  color: #0f172a;
+  background: linear-gradient(180deg, #f7fbfa, #b6cdc9);
+  color: #0b1416;
   min-width: 90px;
   justify-content: center;
   gap: 10px;
@@ -718,7 +731,7 @@ kbd,
 }
 @keyframes flash {
   50% {
-    background: #facc15;
+    background: #ff8a3d;
   }
 }
 .scoreboard .clock {
@@ -737,7 +750,7 @@ kbd,
   position: absolute;
   left: calc(22px + env(safe-area-inset-left, 0px));
   bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(11, 20, 22, 0.8);
   border-radius: 10px;
   padding: 10px 14px;
   min-width: 210px;
@@ -764,7 +777,7 @@ kbd,
 }
 .stamina > div {
   height: 100%;
-  background: linear-gradient(90deg, #22c55e, #3b82f6);
+  background: linear-gradient(90deg, #22c55e, #ffc857);
   transition: width 0.1s linear;
 }
 
@@ -779,7 +792,7 @@ kbd,
 .power .bar {
   height: 12px;
   border-radius: 99px;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(11, 20, 22, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.25);
   overflow: hidden;
   position: relative;
@@ -787,7 +800,7 @@ kbd,
 .power .bar > div {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, #3b82f6, #facc15 70%, #ef4444);
+  background: linear-gradient(90deg, #ffc857, #ff8a3d 70%, #ef4444);
 }
 .power .bar::after {
   content: '';
@@ -812,7 +825,7 @@ kbd,
   right: calc(22px + env(safe-area-inset-right, 0px));
   bottom: calc(22px + env(safe-area-inset-bottom, 0px));
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(11, 20, 22, 0.6);
   padding: 6px;
   animation: rise 0.4s ease both;
 }
@@ -837,7 +850,7 @@ kbd,
   font-size: clamp(28px, 4vw, 54px);
   letter-spacing: 0.04em;
   padding: 6px 30px;
-  background: linear-gradient(100deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.85) 15%, rgba(15, 23, 42, 0.85) 85%, rgba(15, 23, 42, 0));
+  background: linear-gradient(100deg, rgba(11, 20, 22, 0), rgba(11, 20, 22, 0.85) 15%, rgba(11, 20, 22, 0.85) 85%, rgba(11, 20, 22, 0));
   animation: bannerIn 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 .banner .sub {
@@ -865,7 +878,7 @@ kbd,
   padding: 0 60px;
   background: none;
   color: transparent;
-  background-image: linear-gradient(180deg, #fff 20%, #facc15 60%, #f97316);
+  background-image: linear-gradient(180deg, #fff 20%, #ff8a3d 60%, #f97316);
   -webkit-background-clip: text;
   background-clip: text;
   filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.7));
@@ -884,7 +897,7 @@ kbd,
   }
 }
 .banner.big .text {
-  color: #fde68a;
+  color: #ffd2ad;
 }
 /* Informational banners sit in the upper third so they never cover the ball. */
 .banner.info,
@@ -901,11 +914,11 @@ kbd,
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.75);
+  background: rgba(11, 20, 22, 0.75);
   padding: 8px 16px;
   border-radius: 99px;
   font-size: 13px;
-  color: #e2e8f0;
+  color: #d7e6e3;
   white-space: nowrap;
 }
 .replay-tag {
@@ -932,7 +945,7 @@ kbd,
   position: absolute;
   top: 66px;
   left: 22px;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(11, 20, 22, 0.8);
   border-radius: 8px;
   padding: 8px 12px;
   font-size: 13px;
@@ -1051,8 +1064,8 @@ kbd,
   pointer-events: none;
 }
 .tutorial .card {
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid rgba(96, 165, 250, 0.4);
+  background: rgba(11, 20, 22, 0.88);
+  border: 1px solid rgba(255, 200, 87, 0.4);
   border-radius: 14px;
   padding: 16px 22px;
   animation: rise 0.35s ease both;
@@ -1071,7 +1084,7 @@ kbd,
   line-height: 1.45;
 }
 .tutorial .done {
-  color: #93c5fd;
+  color: #ffd98a;
 }
 .modal-actions {
   display: flex;
@@ -1085,7 +1098,7 @@ kbd,
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(11, 20, 22, 0.9);
   border: 1px solid var(--line);
   padding: 10px 18px;
   border-radius: 10px;
@@ -1190,7 +1203,7 @@ kbd,
 }
 .lineup {
   width: min(280px, 40vw);
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(11, 20, 22, 0.82);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
@@ -1311,10 +1324,10 @@ kbd,
   animation: wipeMove 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards;
 }
 .wipe i:first-child {
-  background: linear-gradient(90deg, #1d4ed8, #0b1f44);
+  background: linear-gradient(90deg, #c9830f, #0e1a1d);
 }
 .wipe i:nth-child(2) {
-  background: #f8fafc;
+  background: #f7fbfa;
   width: 12%;
   animation-delay: 0.06s;
 }
@@ -1359,8 +1372,8 @@ kbd,
   width: 360px;
   max-height: calc(100vh - 80px);
   overflow: auto;
-  background: rgba(5, 9, 26, 0.86);
-  color: #f1f5f9;
+  background: rgba(6, 10, 11, 0.86);
+  color: #eef6f4;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   padding: 8px 10px;
@@ -1378,7 +1391,7 @@ kbd,
   margin-bottom: 4px;
 }
 .diag-head span {
-  color: #94a3b8;
+  color: #8fb0ac;
 }
 .diag canvas {
   width: 100%;
@@ -1397,9 +1410,9 @@ kbd,
 }
 .diag-actions button {
   flex: 1;
-  background: #1e293b;
-  color: #f1f5f9;
-  border: 1px solid #334155;
+  background: #13232a;
+  color: #eef6f4;
+  border: 1px solid #21403f;
   border-radius: 4px;
   padding: 4px;
   font: inherit;
@@ -1415,8 +1428,8 @@ kbd,
   width: 330px;
   max-height: calc(100vh - 80px);
   overflow: auto;
-  background: rgba(5, 9, 26, 0.9);
-  color: #f1f5f9;
+  background: rgba(6, 10, 11, 0.9);
+  color: #eef6f4;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 8px;
   padding: 8px 10px;
@@ -1431,7 +1444,7 @@ kbd,
 }
 .lab-head span,
 .lab .hint {
-  color: #94a3b8;
+  color: #8fb0ac;
   font-size: 11px;
 }
 .lab-row {
@@ -1442,9 +1455,9 @@ kbd,
   align-items: center;
 }
 .lab button {
-  background: #1e293b;
-  color: #f1f5f9;
-  border: 1px solid #334155;
+  background: #13232a;
+  color: #eef6f4;
+  border: 1px solid #21403f;
   border-radius: 4px;
   padding: 4px 7px;
   cursor: pointer;
@@ -1515,8 +1528,8 @@ kbd,
   max-width: min(980px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   overflow: auto;
-  background: rgba(5, 9, 26, 0.94);
-  color: #f1f5f9;
+  background: rgba(6, 10, 11, 0.94);
+  color: #eef6f4;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 10px;
   padding: 14px 16px;
@@ -1552,14 +1565,14 @@ kbd,
   margin-bottom: 8px;
 }
 .bench-note {
-  color: #94a3b8;
+  color: #8fb0ac;
   font-size: 11px;
   text-align: left;
 }
 .bench button {
-  background: #1e293b;
-  color: #f1f5f9;
-  border: 1px solid #334155;
+  background: #13232a;
+  color: #eef6f4;
+  border: 1px solid #21403f;
   border-radius: 4px;
   padding: 5px 10px;
   cursor: pointer;
@@ -1668,7 +1681,7 @@ body {
   height: 76px;
   right: 108px;
   bottom: 6px;
-  background: rgba(37, 99, 235, 0.72);
+  background: rgba(240, 169, 43, 0.72);
 }
 .tb-c {
   width: 76px;
@@ -1688,7 +1701,7 @@ body {
   height: 44px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(11, 20, 22, 0.6);
   color: #fff;
   font: 700 14px system-ui;
 }
@@ -1743,7 +1756,7 @@ body.touch-ui .player-card .stamina {
   display: grid;
   place-items: center;
   padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-  background: radial-gradient(circle at 50% 35%, #0f1b38, var(--bg) 70%);
+  background: radial-gradient(circle at 50% 35%, #0e1a1d, var(--bg) 70%);
   color: var(--text);
   text-align: center;
   touch-action: none;
@@ -1797,7 +1810,7 @@ body.touch-ui .player-card .stamina {
 }
 
 .bench tr.invalid td {
-  color: #fbbf24;
+  color: #ffa24d;
 }
 
 .cpu-check {
@@ -1806,7 +1819,7 @@ body.touch-ui .player-card .stamina {
   top: 14px;
   transform: translateX(-50%);
   z-index: 70;
-  background: rgba(5, 9, 26, 0.92);
+  background: rgba(6, 10, 11, 0.92);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 10px;
@@ -1817,9 +1830,9 @@ body.touch-ui .player-card .stamina {
   text-align: center;
 }
 .cpu-check button {
-  background: #1e293b;
-  color: #f1f5f9;
-  border: 1px solid #334155;
+  background: #13232a;
+  color: #eef6f4;
+  border: 1px solid #21403f;
   border-radius: 4px;
   padding: 4px 10px;
   cursor: pointer;
@@ -1835,7 +1848,7 @@ body.touch-ui .player-card .stamina {
 .tut-btn {
   pointer-events: auto;
   background: rgba(255, 255, 255, 0.06);
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #8fb0ac);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 4px 10px;
@@ -1850,12 +1863,12 @@ body.touch-ui .player-card .stamina {
   border-color: rgba(255, 255, 255, 0.4);
 }
 .tut-note {
-  color: #fbbf24;
+  color: #ffa24d;
   font-weight: 600;
 }
 
 .hud-hint .cue {
-  color: #fbbf24;
+  color: #ffa24d;
   letter-spacing: 0.06em;
 }
 .hud-hint .cue.now {
@@ -1885,8 +1898,8 @@ a:focus-visible {
 }
 .notice {
   width: min(560px, 86vw);
-  background: rgba(37, 99, 235, 0.14);
-  border: 1px solid rgba(96, 165, 250, 0.45);
+  background: rgba(240, 169, 43, 0.14);
+  border: 1px solid rgba(255, 200, 87, 0.45);
   border-radius: 12px;
   padding: 10px 14px;
   margin-bottom: 14px;
@@ -1984,7 +1997,7 @@ a:focus-visible {
 }
 .byline a {
   color: var(--muted);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  border-bottom: 1px solid rgba(150, 180, 178, 0.35);
 }
 .byline a:hover {
   color: var(--accent);
@@ -2019,7 +2032,7 @@ a:focus-visible {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(11, 20, 22, 0.7);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   color: var(--text);
@@ -2030,7 +2043,7 @@ a:focus-visible {
 }
 .side-card.active {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 0 3px rgba(240, 169, 43, 0.35);
 }
 .side-card .side-info {
   display: flex;
@@ -2084,7 +2097,7 @@ a:focus-visible {
 .ts-search:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 0 0 3px rgba(240, 169, 43, 0.3);
 }
 .ts-regions .btn {
   padding: 7px 10px;
@@ -2104,7 +2117,7 @@ a:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 10px 6px 8px;
-  background: rgba(30, 41, 59, 0.5);
+  background: rgba(19, 35, 42, 0.5);
   border: 1px solid var(--line);
   border-radius: 12px;
   color: var(--text);
@@ -2139,12 +2152,12 @@ a:focus-visible {
   transform: translateY(-2px);
   border-color: var(--accent);
   outline: none;
-  background: rgba(37, 99, 235, 0.14);
+  background: rgba(240, 169, 43, 0.14);
 }
 .team-tile.on {
   border-color: var(--accent);
-  background: rgba(37, 99, 235, 0.25);
-  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+  background: rgba(240, 169, 43, 0.25);
+  box-shadow: 0 0 0 2px rgba(255, 200, 87, 0.5);
 }
 .team-tile.other {
   opacity: 0.55;
@@ -2174,7 +2187,7 @@ a:focus-visible {
   align-items: start;
 }
 .about-grid p {
-  color: #cbd5e1;
+  color: #b6cdc9;
   line-height: 1.6;
   margin: 0 0 12px;
 }
@@ -2184,13 +2197,13 @@ a:focus-visible {
   height: 150px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid rgba(96, 165, 250, 0.6);
+  border: 3px solid rgba(255, 200, 87, 0.6);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 .portrait-fallback {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #1e293b, #0f172a);
+  background: linear-gradient(135deg, #13232a, #0b1416);
   font-size: 44px;
   font-weight: 800;
   color: var(--accent);
@@ -2265,7 +2278,7 @@ a:focus-visible {
   margin: 8px 0 0;
 }
 .gfx-status {
-  color: var(--accent-2, #60a5fa);
+  color: var(--accent-2, #ffc857);
   font-size: 0.85em;
 }
 
@@ -2305,7 +2318,7 @@ a:focus-visible {
   max-width: 760px;
 }
 .chooser .sub {
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #8fb0ac);
   margin: -4px 0 16px;
 }
 .choices {
@@ -2329,11 +2342,11 @@ a:focus-visible {
 }
 .choice:hover:not([disabled]),
 .choice:focus-visible {
-  border-color: var(--accent, #2563eb);
-  background: rgba(37, 99, 235, 0.12);
+  border-color: var(--accent, #f0a92b);
+  background: rgba(240, 169, 43, 0.12);
 }
 .choice.on {
-  border-color: var(--accent-2, #60a5fa);
+  border-color: var(--accent-2, #ffc857);
 }
 .choice[disabled] {
   opacity: 0.55;
@@ -2344,7 +2357,7 @@ a:focus-visible {
   font-size: 1.05em;
 }
 .choice .cdesc {
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #8fb0ac);
   font-size: 0.9em;
   line-height: 1.45;
 }
@@ -2463,7 +2476,7 @@ a:focus-visible {
 }
 .achievements li.got {
   color: var(--text);
-  background: rgba(96, 165, 250, 0.08);
+  background: rgba(255, 200, 87, 0.08);
 }
 .achievements .badge {
   font-size: 20px;
@@ -2552,8 +2565,8 @@ a:focus-visible {
   white-space: nowrap;
   font: 700 14px/1.2 var(--font);
   color: #fff;
-  background: rgba(5, 9, 26, 0.62);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(6, 10, 11, 0.62);
+  border: 1px solid rgba(150, 180, 178, 0.25);
   padding: 2px 8px;
   border-radius: 6px;
   will-change: transform, opacity;
@@ -2650,7 +2663,7 @@ a:focus-visible {
 }
 .cup-table tr.me,
 .cup-bracket li.me {
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(255, 200, 87, 0.12);
 }
 .cup-table .you {
   color: var(--accent);
@@ -2692,7 +2705,7 @@ a:focus-visible {
 .cup-trophy {
   display: block;
   margin: 0 auto 8px;
-  filter: drop-shadow(0 6px 18px rgba(96, 165, 250, 0.35));
+  filter: drop-shadow(0 6px 18px rgba(255, 200, 87, 0.35));
 }
 @media (prefers-reduced-motion: no-preference) {
   .cup-trophy {

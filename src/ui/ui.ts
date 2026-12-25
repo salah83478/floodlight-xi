@@ -303,7 +303,7 @@ export class UI {
         </div>
       </nav>
       <div class="footer"><span class="pill">${pad ? 'Controller: ' + escapeHtml(pad.slice(0, 40)) : 'Keyboard · controller · touch'}</span><span class="spacer"></span>
-        <span class="byline">${escapeHtml(BRAND.name)} — by <a href="${BRAND.maintainerUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(BRAND.maintainer)}</a>${sourceLink(' · ')}</span></div>
+        <span class="byline">${escapeHtml(BRAND.name)}${sourceLink(' · ')}</span></div>
     </div>`),
     );
     this.hide();
@@ -415,51 +415,24 @@ export class UI {
       .join('');
   }
 
-  /** About / credits: the project story, attribution, licences. */
+  /** About / credits: what the game is, how it is made, and the licences it ships under. */
   private showAbout(): void {
     const base = import.meta.env?.BASE_URL ?? './';
-    // A creator portrait appears only when the hosting site provides one (site-config.json); the game
-    // itself shows the creator's initials.
-    const portrait = this.host.siteConfig.creatorPortrait;
-    const initials = BRAND.maintainer
-      .split(/\s+/)
-      .map((w) => w[0])
-      .join('')
-      .slice(0, 3);
-    const picture = portrait
-      ? `<img src="${escapeHtml(base + portrait.src)}" alt="${escapeHtml(portrait.alt)}">`
-      : `<div class="portrait-fallback" role="img" aria-label="${escapeHtml(BRAND.maintainer)}">${escapeHtml(initials)}</div>`;
     this.mount(
       'about',
       el(`<div class="screen dim about"><div class="panel about-panel">
       <h2>About ${escapeHtml(BRAND.name)}</h2>
-      <div class="about-grid">
-        <div class="portrait">${picture}</div>
-        <div>
-          <p>${escapeHtml(BRAND.name)} started as a weekend experiment in AI-assisted software development: my nephews were visiting, they love football games, so we set out to build our own — in the browser, free for anyone to play. The name grew from one of my nephews\u2019 ideas: <em>open</em> for open source, <em>clutch</em> for the big moments, and <em>XI</em> for football\u2019s starting eleven.</p>
-          <p>Most of its code was written with AI assistance and reviewed by a person, so you may well find bugs or odd choices: they're an invitation to explore, report and improve.</p>
-          <p class="byline-big">Created by <a href="${escapeHtml(BRAND.maintainerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(BRAND.maintainer)}</a>${sourceLink(' · ')}</p>
-        </div>
-      </div>
+      <p>${escapeHtml(BRAND.name)} is a free 3D football game that runs in the browser: pick a team, play 3v3, 5v5 or 11v11, or take the ${escapeHtml(BRAND.tournamentName)}. No download, no account, no tracking.</p>
+      <p>Most of its code was written with AI assistance and reviewed by a person, so you may well find bugs or odd choices: they are an invitation to explore, report and improve.</p>
+      <p>It is open source, so you can read it, change it and share your own version.</p>
       <details class="credits"><summary>Credits &amp; licences</summary>
-        <p>3D characters &amp; animations: Quaternius (CC0). Turf textures: ambientCG (CC0). Crowd and match sounds: Freesound contributors (CC0). Flags: flag-icons (MIT). Font: Inter (SIL OFL). Engine: three.js (MIT). Teams, kits, names and sponsors are generic or fictional — no official crests, kits or player likenesses.</p>
-        <p>${escapeHtml(BRAND.name)} is open source under the <a href="https://www.eclipse.org/legal/epl-2.0/" target="_blank" rel="noopener noreferrer">Eclipse Public License 2.0</a> — a personal project, not affiliated with the Eclipse Foundation. <a href="${base}NOTICE.txt" target="_blank" rel="noopener">Licences and notices</a>. ${typeof __REPO_URL__ === 'string' && __REPO_URL__ ? `<a href="${__REPO_URL__}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a> — contributions welcome.` : ''}${portrait?.note ? ` ${escapeHtml(portrait.note)}` : ''}</p>
+        <p>3D characters &amp; animations: Quaternius (CC0). Turf textures: ambientCG (CC0). Crowd and match sounds: Freesound contributors (CC0). Flags: flag-icons (MIT). Engine: three.js (MIT). Teams, kits, names and sponsors are generic or fictional — no official crests, kits or player likenesses.</p>
+        <p>${escapeHtml(BRAND.name)} is open source under the <a href="https://www.eclipse.org/legal/epl-2.0/" target="_blank" rel="noopener noreferrer">Eclipse Public License 2.0</a> — a personal project, not affiliated with the Eclipse Foundation. <a href="${base}NOTICE.txt" target="_blank" rel="noopener">Licences and notices</a>. ${typeof __REPO_URL__ === 'string' && __REPO_URL__ ? `<a href="${__REPO_URL__}" target="_blank" rel="noopener noreferrer">Source code on GitHub</a> — contributions welcome.` : ''}</p>
         <p class="version">Version ${typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'}</p>
       </details>
       <div class="row end" style="margin-top:16px"><button class="btn primary" data-action="back">Back</button></div>
     </div></div>`),
     );
-    // A portrait that fails to load falls back to the initials. (Listener, not an inline onerror
-    // attribute: the Content-Security-Policy forbids inline handlers.)
-    const img = this.screens.get('about')!.querySelector<HTMLImageElement>('.portrait img');
-    img?.addEventListener('error', () => {
-      const d = document.createElement('div');
-      d.className = 'portrait-fallback';
-      d.textContent = initials;
-      d.setAttribute('role', 'img');
-      d.setAttribute('aria-label', BRAND.maintainer);
-      img.replaceWith(d);
-    });
     this.setScreen('about');
   }
 

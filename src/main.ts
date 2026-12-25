@@ -8,12 +8,10 @@
  * SPDX-License-Identifier: EPL-2.0
  */
 
-// Entry point: loads the font and styles, then hands the two page elements (#stage for the 3D view,
+// Entry point: loads the styles, then hands the two page elements (#stage for the 3D view,
 // #ui for menus and the HUD) to Game, which owns everything else. Kept tiny on purpose: start reading
 // at src/game/game.ts.
 
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/inter/wght-italic.css';
 import './ui/styles.css';
 import { Game } from './game/game';
 

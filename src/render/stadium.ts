@@ -293,7 +293,13 @@ export class Stadium {
     if (surf) {
       // Photo-scanned turf (ambientCG Grass005, CC0): normal + roughness; colour is used as luminance detail.
       const tile = 3.2;
-      for (const t of [surf.normal, surf.rough]) t.repeat.set(L / tile, W / tile);
+      for (const t of [surf.normal, surf.rough]) {
+        t.repeat.set(L / tile, W / tile);
+        // The pitch is seen at a grazing angle down the length of the ground, where an unanisotropic
+        // mip chain smears the turf into mush a few metres out. 8 (clamped to the device maximum) is
+        // the cheap half of the fix; a 2K source would be near-invisible by comparison.
+        t.anisotropy = 8;
+      }
       mat.normalMap = surf.normal;
       mat.normalScale.set(0.7, 0.7);
       mat.roughnessMap = surf.rough;
@@ -335,12 +341,12 @@ export class Stadium {
           float t2 = dot(texture2D(uTurf, ruv).rgb, vec3(0.299, 0.587, 0.114));
           float turf = mix(t1, t2, 0.35);
           float detail = uHasTurf > 0.5 ? (turf - 0.45) * 1.1 : (texture2D(uDetail, vWPos.xz * 0.35).r - 0.5) * 0.55;
-          float macro = (texture2D(uDetail, vWPos.xz * 0.023 + 0.37).r - 0.5) * 0.3;
+          float macro = (texture2D(uDetail, vWPos.xz * 0.023 + 0.37).r - 0.5) * 0.36;
           // Mowing stripes: blades in alternate stripes lean opposite ways, so brightness depends on the view direction.
           float parity = mod(floor(vWPos.x / uStripeW), 2.0) * 2.0 - 1.0;
           vec3 viewV = normalize(cameraPosition - vWPos);
           float lean = normalize(viewV.xz + vec2(1e-4)).x;
-          float stripe = parity * (0.11 + 0.08 * lean);
+          float stripe = parity * (0.15 + 0.10 * lean);
           float cross = (mod(floor(vWPos.z / (uStripeW * 1.6)), 2.0) * 2.0 - 1.0) * 0.022;
           vec3 grass = diffuseColor.rgb * (1.0 + detail + macro) * (1.0 + (stripe + cross) * inside);
           float wear = clamp((pat.r - pat.b) * 3.0, 0.0, 1.0) * inside;
@@ -348,7 +354,7 @@ export class Stadium {
           // Night: brighter under the floodlights in the middle, falling off towards the corners and the run-off.
           float r = length((vWPos.xz / uPitch) * 2.0);
           grass *= mix(1.0, 1.08 - 0.22 * smoothstep(0.55, 1.25, r), uNight);
-          grass *= mix(0.84, 1.0, inside);
+          grass *= mix(0.76, 1.0, inside);
           diffuseColor.rgb = grass;
         `,
         );
@@ -866,7 +872,7 @@ export class Stadium {
       const j = Math.floor(rng.next() * (i + 1));
       [positions[i], positions[j]] = [positions[j], positions[i]];
     }
-    const geo = new THREE.PlaneGeometry(0.62, 1.2);
+    const geo = new THREE.PlaneGeometry(0.68, 1.26);
     geo.translate(0, 0.6, 0);
     this.track(geo);
     const atlas = crowdAtlas();

@@ -176,8 +176,8 @@ export function trophySvg(): string {
     <path d="M30 22H16c0 18 8 28 18 30M90 22h14c0 18-8 28-18 30" fill="none" stroke="url(#silver)" stroke-width="6" stroke-linecap="round"/>
     <rect x="54" y="80" width="12" height="22" fill="url(#silver)"/>
     <rect x="34" y="102" width="52" height="12" rx="3" fill="url(#silver)"/>
-    <rect x="26" y="114" width="68" height="26" rx="4" fill="#0f1b33" stroke="#3b82f6" stroke-width="2"/>
-    <text x="60" y="133" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#e2e8f0">XI</text>
+    <rect x="26" y="114" width="68" height="26" rx="4" fill="#0e1a1d" stroke="#ffc857" stroke-width="2"/>
+    <text x="60" y="133" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="16" fill="#e2e8f0">XI</text>
   </svg>`;
 }
 
